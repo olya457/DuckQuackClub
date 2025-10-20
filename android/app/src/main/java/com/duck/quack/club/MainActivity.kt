@@ -1,4 +1,4 @@
-package com.duckquackclub
+package com.duck.quack.club
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

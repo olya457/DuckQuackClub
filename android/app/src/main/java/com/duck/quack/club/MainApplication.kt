@@ -1,4 +1,4 @@
-package com.duckquackclub
+package com.duck.quack.club
 
 import android.app.Application
 import com.facebook.react.PackageList
