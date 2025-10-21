@@ -1,4 +1,4 @@
-package com.kawaiidragonmood
+package com.dragocalmsoul
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

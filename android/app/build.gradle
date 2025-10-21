@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.kawaiidragonmood"
+    namespace "com.dragocalmsoul"
     defaultConfig {
-        applicationId "com.kawaiidragonmood"
+        applicationId "com.dragocalmsoul"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

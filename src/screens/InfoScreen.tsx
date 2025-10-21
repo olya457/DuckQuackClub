@@ -15,8 +15,8 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 
 const BG_OVERLAY = 'rgba(34, 38, 58, 0.4)';
-const CARD = '#9d4ba3ff';
-const INFO_CARD_BG = '#9d4ba3ff'; 
+const CARD = '#8062b1ff';
+const INFO_CARD_BG = '#8062b1ff'; 
 const TEXT = '#FFFFFF';
 const SUBTEXT = 'rgba(255,255,255,0.85)';
 const BTN_GREEN = '#d1a1e8ff';
@@ -56,7 +56,7 @@ export default function InfoScreen() {
   useFocusEffect(useCallback(() => { run(); }, [run]));
 
   const onShare = async () => {
-    try { await Share.share({ message: ' Kawaii Dragon Mood — get daily smiles, jokes and funny nicknames! ' }); } catch {}
+    try { await Share.share({ message: ' Dragon Calm Soul — get daily smiles, jokes and funny nicknames! ' }); } catch {}
   };
 
   return (
@@ -83,7 +83,7 @@ export default function InfoScreen() {
           >
             <Image source={ASSETS.logo} style={styles.logo} resizeMode="contain" />
             <Text style={styles.desc}>
-               Kawaii Dragon Mood is your personal good mood club.{'\n\n'}
+              Dragon Calm Soul is your personal good mood club.{'\n\n'}
               Get a smiley face every day, read jokes, come up with funny
               nicknames and laugh with your guide Dragon .{'\n\n'}
               Here, every day starts with a roar of joy!!

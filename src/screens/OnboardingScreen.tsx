@@ -17,7 +17,7 @@ import { RootStackParamList } from '../navigation/types';
 type Props = NativeStackScreenProps<RootStackParamList, 'Onboarding'>;
 
 const BG_OVERLAY = 'rgba(34, 38, 58, 0.4)'; 
-const CARD = '#9d4ba3ff';
+const CARD = '#8062b1ff';
 const TEXT = '#FFFFFF';
 const SUBTEXT = 'rgba(255,255,255,0.85)';
 const BTN_GREEN = '#d1a1e8ff';
@@ -27,7 +27,7 @@ const PROGRESS_FG = '#FFFFFF';
 
 const ASSETS = {
   background: require('../assets/background.png'), 
-  screen1: require('../assets/onb_duck_logo.png'),
+  screen1: require('../assets/onb_logo.png'),
   screen2: require('../assets/onb_emoji.png'),
   screen3: require('../assets/onb_oranges.png'),
   screen4: require('../assets/onb_megaphone.png'),
@@ -43,7 +43,7 @@ export default function OnboardingScreen({ navigation }: Props) {
         image: ASSETS.screen1,
         title: 'Welcome!',
         text:
-          "I’m Dragon,\nyour fun guide to the Kawaii Dragon Mood.\n" +
+          "I’m Dragon,\nyour fun guide to the Dragon Calm Soul.\n" +
           "Every day brings good mood, new jokes and bonus emoticons.\n" +
           "Ready to laugh until you cry?",
         cta: 'NEXT',

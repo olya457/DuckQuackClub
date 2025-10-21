@@ -1,4 +1,4 @@
-package com.kawaiidragonmood
+package com.dragocalmsoul
 
 import android.app.Application
 import com.facebook.react.PackageList

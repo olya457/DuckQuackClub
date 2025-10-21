@@ -19,7 +19,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 
 const BG_OVERLAY = 'rgba(34, 38, 58, 0.4)';
-const CARD = '#9d4ba3ff';
+const CARD = '#8062b1ff';
 const TEXT = '#FFFFFF';
 const SUBTEXT = 'rgba(255,255,255,0.85)';
 const BTN_GREEN = '#d1a1e8ff';

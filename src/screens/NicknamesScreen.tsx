@@ -19,7 +19,7 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 
 const BG_OVERLAY = 'rgba(34, 38, 58, 0.4)'; 
-const CARD = '#9d4ba3ff';
+const CARD = '#8062b1ff';
 const TEXT = '#FFFFFF';
 const SUBTEXT = 'rgba(255,255,255,0.85)';
 const BTN_GREEN = '#d1a1e8ff';
@@ -27,7 +27,7 @@ const BTN_TEXT = '#0B0F1A';
 
 const ASSETS = {
   background: require('../assets/background.png'), 
-  duck: require('../assets/home_duck.png'),
+  duck: require('../assets/onb_duck_logo.png'),
 };
 
 const RAW_NICKS = [
@@ -230,13 +230,17 @@ const styles = StyleSheet.create({
   },
   container: { 
     flex: 1, 
-    
     alignItems: 'center', 
     justifyContent: 'center', 
     paddingHorizontal: 20 
   },
   content: { width: '100%', alignItems: 'center' },
-  duck: { width: 180, height: 180, marginBottom: 16 },
+  duck: { 
+    width: 180, 
+    height: 180, 
+    marginBottom: 16,
+    borderRadius: 33,
+  },
   subtitle: { color: SUBTEXT, textAlign: 'center', lineHeight: 20, marginBottom: 18 },
   input: {
     width: '100%',
