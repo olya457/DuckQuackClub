@@ -14,6 +14,7 @@ import {
   NativeSyntheticEvent,
   Animated,
   Easing,
+  ImageBackground,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -22,14 +23,15 @@ import { RootStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Category'>;
 
-const BG = '#22263A';
-const CARD = '#3A3D51';
+const BG_OVERLAY = 'rgba(34, 38, 58, 0.4)';
+const CARD = '#9d4ba3ff';
 const TEXT = '#FFFFFF';
 const SUBTEXT = 'rgba(255,255,255,0.85)';
-const BTN_GREEN = '#3DC55B';
+const BTN_GREEN = '#d1a1e8ff';
 const OUTLINE = 'rgba(255,255,255,0.25)';
 
 const ASSETS = {
+  background: require('../assets/background.png'),
   duck: require('../assets/home_duck.png'),
 };
 
@@ -245,37 +247,56 @@ export default function CategoryScreen({ navigation, route }: Props) {
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <ImageBackground source={ASSETS.background} style={styles.background} resizeMode="cover">
+      <View style={styles.overlay} />
       <StatusBar barStyle="light-content" />
-      <Animated.View style={[styles.header, { paddingTop: 30, opacity: headO, transform: [{ translateY: headY }] }]}>
-        <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-          <Text style={styles.back}>{'‹'}</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>{title}</Text>
-        <View style={{ width: 24 }} />
-      </Animated.View>
-      <View style={styles.content}>
-        <FlatList
-          ref={listRef}
-          data={data}
-          keyExtractor={(t, i) => `${i}`}
-          renderItem={renderPage}
-          horizontal
-          pagingEnabled
-          snapToInterval={PAGE_W}
-          decelerationRate="fast"
-          snapToAlignment="center"
-          showsHorizontalScrollIndicator={false}
-          onMomentumScrollEnd={onScrollEnd}
-        />
-      </View>
-    </SafeAreaView>
+      <SafeAreaView style={styles.safeAreaShim}>
+        <Animated.View style={[styles.header, { paddingTop: 30, opacity: headO, transform: [{ translateY: headY }] }]}>
+          <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+            <Text style={styles.back}>{'‹'}</Text>
+          </TouchableOpacity>
+          <Text style={styles.headerTitle}>{title}</Text>
+          <View style={{ width: 24 }} />
+        </Animated.View>
+        <View style={styles.content}>
+          <FlatList
+            ref={listRef}
+            data={data}
+            keyExtractor={(t, i) => `${i}`}
+            renderItem={renderPage}
+            horizontal
+            pagingEnabled
+            snapToInterval={PAGE_W}
+            decelerationRate="fast"
+            snapToAlignment="center"
+            showsHorizontalScrollIndicator={false}
+            onMomentumScrollEnd={onScrollEnd}
+          />
+        </View>
+      </SafeAreaView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: BG },
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, backgroundColor: BG },
+  background: { 
+    flex: 1, 
+    width: '100%', 
+    height: '100%',
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: BG_OVERLAY,
+  },
+  safeAreaShim: { 
+    flex: 1,
+  },
+  header: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    paddingHorizontal: 16, 
+
+  },
   back: { color: TEXT, fontSize: 28, width: 24 },
   headerTitle: { flex: 1, textAlign: 'center', color: TEXT, fontSize: 24, fontWeight: '800' },
   content: { flex: 1, justifyContent: 'center', alignItems: 'center' },

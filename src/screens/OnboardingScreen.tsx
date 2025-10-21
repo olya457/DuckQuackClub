@@ -1,23 +1,32 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  View, Text, StyleSheet, TouchableOpacity, Image,
-  SafeAreaView, StatusBar, Dimensions, Animated, Easing
+  View, 
+  Text, 
+  StyleSheet, 
+  TouchableOpacity, 
+  Image,
+  StatusBar, 
+  Dimensions, 
+  Animated, 
+  Easing,
+  ImageBackground, 
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Onboarding'>;
 
-const BG = '#22263A';
-const CARD = '#3A3D51';
+const BG_OVERLAY = 'rgba(34, 38, 58, 0.4)'; 
+const CARD = '#9d4ba3ff';
 const TEXT = '#FFFFFF';
 const SUBTEXT = 'rgba(255,255,255,0.85)';
-const BTN_GREEN = '#3DC55B';
+const BTN_GREEN = '#d1a1e8ff';
 const BTN_TEXT = '#0B0F1A';
 const PROGRESS_BG = 'rgba(255,255,255,0.18)';
 const PROGRESS_FG = '#FFFFFF';
 
 const ASSETS = {
+  background: require('../assets/background.png'), 
   screen1: require('../assets/onb_duck_logo.png'),
   screen2: require('../assets/onb_emoji.png'),
   screen3: require('../assets/onb_oranges.png'),
@@ -34,7 +43,7 @@ export default function OnboardingScreen({ navigation }: Props) {
         image: ASSETS.screen1,
         title: 'Welcome!',
         text:
-          "I’m Duck,\nyour fun guide to the Duck Quack Club.\n" +
+          "I’m Dragon,\nyour fun guide to the Kawaii Dragon Mood.\n" +
           "Every day brings good mood, new jokes and bonus emoticons.\n" +
           "Ready to laugh until you cry?",
         cta: 'NEXT',
@@ -44,7 +53,7 @@ export default function OnboardingScreen({ navigation }: Props) {
         image: ASSETS.screen2,
         title: 'Daily emoticons',
         text:
-          "Come in every day and get your\nmood emoticon!\nMissed the day? The duck will be offended.",
+          "Come in every day and get your\nmood emoticon!\nMissed the day? The dragon will be offended.",
         cta: 'CONTINUE',
       },
       {
@@ -52,7 +61,7 @@ export default function OnboardingScreen({ navigation }: Props) {
         image: ASSETS.screen3,
         title: '3 worlds of jokes',
         text:
-          "Party, School, Friends — choose where\nyou want to laugh!\nEach category has 50 unique jokes.\nIt won’t be boring — tested by ducks.",
+          "Party, School, Friends — choose where\nyou want to laugh!\nEach category has 50 unique jokes.\nIt won’t be boring — tested by dragons.",
         cta: 'OKAY',
       },
       {
@@ -60,7 +69,7 @@ export default function OnboardingScreen({ navigation }: Props) {
         image: ASSETS.screen4,
         title: 'Nicknames for friends',
         text:
-          "Enter a name — and you’ll get a legendary\nduck nickname!\nNow your friend is not just George, but\nBig Quack Energy!",
+          "Enter a name — and you’ll get a legendary\ndragon nickname!\nNow your friend is not just George, but\nBig Quack Energy!",
         cta: 'START',
       },
     ],
@@ -120,8 +129,13 @@ export default function OnboardingScreen({ navigation }: Props) {
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
+
+    <ImageBackground source={ASSETS.background} style={styles.background} resizeMode="cover">
+     
+      <View style={styles.overlay} />
+      
       <StatusBar barStyle="light-content" />
+      
       <View style={styles.container}>
         <Animated.View style={[styles.heroWrap, { opacity: heroOpacity, transform: [{ translateY: heroY }] }]}>
           <Image source={step.image} style={styles.hero} resizeMode="contain" />
@@ -153,13 +167,30 @@ export default function OnboardingScreen({ navigation }: Props) {
           </View>
         </Animated.View>
       </View>
-    </SafeAreaView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: BG },
-  container: { flex: 1, backgroundColor: BG, alignItems: 'center', justifyContent: 'flex-start' },
+
+  background: { 
+    flex: 1, 
+    width: '100%', 
+    height: '100%',
+  },
+
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: BG_OVERLAY, 
+  },
+
+  container: { 
+    flex: 1, 
+ 
+    alignItems: 'center', 
+    justifyContent: 'flex-start',
+    paddingTop: 0, 
+  },
 
   heroWrap: { width: '100%', flexGrow: 1, alignItems: 'center', justifyContent: 'flex-end', paddingTop: 12, marginBottom: 40 },
   hero: { width: '86%', maxWidth: 380, height: 300 },

@@ -1,4 +1,4 @@
-package com.duck.quack.club
+package com.kawaiidragonmood
 
 import android.app.Application
 import com.facebook.react.PackageList

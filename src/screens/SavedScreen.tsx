@@ -12,18 +12,20 @@ import {
   Alert,
   Animated,
   Easing,
+  ImageBackground, 
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 
-const BG = '#22263A';
-const CARD = '#3A3D51';
+const BG_OVERLAY = 'rgba(34, 38, 58, 0.4)'; 
+const CARD = '#9d4ba3ff';
 const TEXT = '#FFFFFF';
 const SUBTEXT = 'rgba(255,255,255,0.85)';
-const BTN_GREEN = '#3DC55B';
+const BTN_GREEN = '#d1a1e8ff';
 const OUTLINE = 'rgba(255,255,255,0.22)';
 
 const ASSETS = {
+  background: require('../assets/background.png'), 
   duck: require('../assets/home_duck.png'),
 };
 
@@ -124,31 +126,45 @@ export default function SavedScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <ImageBackground source={ASSETS.background} style={styles.background} resizeMode="cover">
+      <View style={styles.overlay} />
       <StatusBar barStyle="light-content" />
-      <Animated.View style={[styles.header, { opacity: headOpacity, transform: [{ translateY: headY }] }]}>
-        <Text style={styles.headerTitle}>SAVED</Text>
-      </Animated.View>
-      {items.length === 0 ? (
-        <Animated.View style={[styles.emptyWrap, { opacity: contentOpacity, transform: [{ translateY: contentY }] }]}>
-          <Text style={styles.emptyText}>No saved jokes</Text>
+      <SafeAreaView style={styles.safeAreaShim}>
+        <Animated.View style={[styles.header, { opacity: headOpacity, transform: [{ translateY: headY }] }]}>
+          <Text style={styles.headerTitle}>SAVED</Text>
         </Animated.View>
-      ) : (
-        <Animated.View style={{ flex: 1, opacity: contentOpacity, transform: [{ translateY: contentY }] }}>
-          <FlatList
-            data={items}
-            keyExtractor={(it, idx) => `${it.category}-${idx}-${it.text.slice(0, 10)}`}
-            renderItem={renderItem}
-            contentContainerStyle={styles.listContent}
-          />
-        </Animated.View>
-      )}
-    </SafeAreaView>
+        {items.length === 0 ? (
+          <Animated.View style={[styles.emptyWrap, { opacity: contentOpacity, transform: [{ translateY: contentY }] }]}>
+            <Text style={styles.emptyText}>No saved jokes</Text>
+          </Animated.View>
+        ) : (
+          <Animated.View style={{ flex: 1, opacity: contentOpacity, transform: [{ translateY: contentY }] }}>
+            <FlatList
+              data={items}
+              keyExtractor={(it, idx) => `${it.category}-${idx}-${it.text.slice(0, 10)}`}
+              renderItem={renderItem}
+              contentContainerStyle={styles.listContent}
+            />
+          </Animated.View>
+        )}
+      </SafeAreaView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: BG },
+  background: { 
+    flex: 1, 
+    width: '100%', 
+    height: '100%', 
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: BG_OVERLAY,
+  },
+  safeAreaShim: { 
+    flex: 1,
+  },
   header: {
     backgroundColor: CARD,
     paddingHorizontal: 16,

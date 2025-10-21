@@ -4,7 +4,6 @@ import {
   Text,
   StyleSheet,
   Image,
-  SafeAreaView,
   StatusBar,
   Dimensions,
   TouchableOpacity,
@@ -14,19 +13,21 @@ import {
   Share,
   Animated,
   Easing,
+  ImageBackground,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 
-const BG = '#22263A';
-const CARD = '#3A3D51';
+const BG_OVERLAY = 'rgba(34, 38, 58, 0.4)';
+const CARD = '#9d4ba3ff';
 const TEXT = '#FFFFFF';
 const SUBTEXT = 'rgba(255,255,255,0.85)';
-const BTN_GREEN = '#3DC55B';
+const BTN_GREEN = '#d1a1e8ff';
 const DOT = 'rgba(255,255,255,0.25)';
 const DOT_ACTIVE = '#FFFFFF';
 
 const ASSETS = {
+  background: require('../assets/background.png'),
   logo: require('../assets/onb_duck_logo.png'),
   duck: require('../assets/home_duck.png'),
   smile_laugh: require('../assets/smile_laugh.png'),
@@ -175,61 +176,64 @@ export default function HomeScreen() {
     smile === 'happy' ? ASSETS.smile_happy : null;
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <ImageBackground source={ASSETS.background} style={styles.background} resizeMode="cover">
+      <View style={styles.overlay} />
       <StatusBar barStyle="light-content" />
-      <View style={styles.container}>
-        <Animated.View style={[styles.header, { opacity: headO, transform: [{ translateY: headY }] }]}>
-          <Image source={ASSETS.logo} style={styles.logo} resizeMode="contain" />
-          <View style={styles.headerRight}>
-            <Text style={styles.daysLabel}>Days:</Text>
-            {headerSmileSrc ? <Image source={headerSmileSrc} style={styles.headerSmile} /> : null}
-          </View>
-        </Animated.View>
+      <View style={styles.safeAreaShim}>
+        <View style={styles.container}>
+          <Animated.View style={[styles.header, { opacity: headO, transform: [{ translateY: headY }] }]}>
+            <Image source={ASSETS.logo} style={styles.logo} resizeMode="contain" />
+            <View style={styles.headerRight}>
+              <Text style={styles.daysLabel}>Days:</Text>
+              {headerSmileSrc ? <Image source={headerSmileSrc} style={styles.headerSmile} /> : null}
+            </View>
+          </Animated.View>
 
-        <View style={styles.content}>
-          <Animated.View style={[styles.topBlock, { opacity: topO, transform: [{ translateY: topY }] }]}>
-            <Text style={styles.sectionTitle}>Today's cracks:</Text>
-            <View style={styles.jokeCard}>
-              <FlatList
-                ref={listRef}
-                horizontal
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
-                data={jokes.length ? jokes : ['Loading…', 'Loading…', 'Loading…']}
-                renderItem={renderJoke}
-                keyExtractor={(it, idx) => String(idx)}
-                onScroll={onScroll}
-              />
-              <View style={styles.pager}>
-                {[0, 1, 2].map(i => (
-                  <View key={i} style={[styles.dot, page === i && styles.dotActive]} />
+          <View style={styles.content}>
+            <Animated.View style={[styles.topBlock, { opacity: topO, transform: [{ translateY: topY }] }]}>
+              <Text style={styles.sectionTitle}>Today's cracks:</Text>
+              <View style={styles.jokeCard}>
+                <FlatList
+                  ref={listRef}
+                  horizontal
+                  pagingEnabled
+                  showsHorizontalScrollIndicator={false}
+                  data={jokes.length ? jokes : ['Loading…', 'Loading…', 'Loading…']}
+                  renderItem={renderJoke}
+                  keyExtractor={(it, idx) => String(idx)}
+                  onScroll={onScroll}
+                />
+                <View style={styles.pager}>
+                  {[0, 1, 2].map(i => (
+                    <View key={i} style={[styles.dot, page === i && styles.dotActive]} />
+                  ))}
+                </View>
+              </View>
+            </Animated.View>
+
+            <Animated.View style={[styles.bottomBlock, { opacity: botO, transform: [{ translateY: botY }] }]}>
+              <Text style={[styles.sectionTitle, { marginBottom: 10 }]}>Category:</Text>
+              <View style={styles.categories}>
+                {[
+                  { key: 'party', img: ASSETS.cat_party },
+                  { key: 'school', img: ASSETS.cat_school },
+                  { key: 'love', img: ASSETS.cat_love },
+                ].map(cat => (
+                  <TouchableOpacity
+                    key={cat.key}
+                    style={styles.catItem}
+                    activeOpacity={0.8}
+                    onPress={() => (navigation.getParent() as any)?.navigate('Category', { category: cat.key })}
+                  >
+                    <Image source={cat.img} style={styles.catImg} resizeMode="contain" />
+                  </TouchableOpacity>
                 ))}
               </View>
-            </View>
-          </Animated.View>
-
-          <Animated.View style={[styles.bottomBlock, { opacity: botO, transform: [{ translateY: botY }] }]}>
-            <Text style={[styles.sectionTitle, { marginBottom: 10 }]}>Category:</Text>
-            <View style={styles.categories}>
-              {[
-                { key: 'party', img: ASSETS.cat_party },
-                { key: 'school', img: ASSETS.cat_school },
-                { key: 'love', img: ASSETS.cat_love },
-              ].map(cat => (
-                <TouchableOpacity
-                  key={cat.key}
-                  style={styles.catItem}
-                  activeOpacity={0.8}
-                  onPress={() => navigation.getParent()?.navigate('Category' as never)}
-                >
-                  <Image source={cat.img} style={styles.catImg} resizeMode="contain" />
-                </TouchableOpacity>
-              ))}
-            </View>
-          </Animated.View>
+            </Animated.View>
+          </View>
         </View>
       </View>
-    </SafeAreaView>
+    </ImageBackground>
   );
 }
 
@@ -237,8 +241,10 @@ const { width: W } = Dimensions.get('window');
 const CARD_W = Math.min(360, W - 24);
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: BG },
-  container: { flex: 1, backgroundColor: BG, paddingHorizontal: 16 },
+  background: { flex: 1, width: '100%', height: '100%' },
+  overlay: { ...StyleSheet.absoluteFillObject, backgroundColor: BG_OVERLAY },
+  safeAreaShim: { flex: 1, paddingTop: StatusBar.currentHeight, paddingHorizontal: 16 },
+  container: { flex: 1 },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -246,7 +252,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     paddingHorizontal: 12,
     paddingVertical: 8,
-    marginTop: 46,
+    marginTop: 10,
   },
   logo: { width: 44, height: 44, borderRadius: 10 },
   headerRight: { flexDirection: 'row', alignItems: 'center', marginLeft: 10, flex: 1, justifyContent: 'space-between' },
@@ -259,7 +265,7 @@ const styles = StyleSheet.create({
   jokeCard: {
     alignSelf: 'center',
     width: CARD_W,
-    height: 160,
+    height: 200,
     backgroundColor: CARD,
     borderRadius: 16,
     padding: 12,
@@ -269,7 +275,7 @@ const styles = StyleSheet.create({
   jokeText: { color: SUBTEXT, fontSize: 15, lineHeight: 20, marginBottom: 12, paddingRight: 12 },
   shareBtn: { backgroundColor: BTN_GREEN, height: 40, width: 110, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   shareBtnText: { color: '#0B0F1A', fontWeight: '800' },
-  jokeDuck: { width: 88, height: 88, alignSelf: 'flex-end' },
+  jokeDuck: { width: 128, height: 128, alignSelf: 'flex-end' },
   pager: { position: 'absolute', left: 0, right: 0, bottom: 8, height: 10, alignItems: 'center', justifyContent: 'center', flexDirection: 'row' },
   dot: { width: 26, height: 6, borderRadius: 3, backgroundColor: DOT, marginHorizontal: 4 },
   dotActive: { backgroundColor: DOT_ACTIVE },

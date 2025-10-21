@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.duck.quack.club"
+    namespace "com.kawaiidragonmood"
     defaultConfig {
-        applicationId "com.duck.quack.club"
+        applicationId "com.kawaiidragonmood"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

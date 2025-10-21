@@ -1,4 +1,4 @@
-package com.duck.quack.club
+package com.kawaiidragonmood
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

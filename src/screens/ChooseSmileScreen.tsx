@@ -1,19 +1,20 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image, SafeAreaView, Dimensions, StatusBar } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Image, Dimensions, StatusBar, ImageBackground } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { RootStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ChooseSmile'>;
 
-const BG = '#22263A';
-const CARD = '#3A3D51';
+const BG_OVERLAY = 'rgba(34, 38, 58, 0.4)';
+const CARD = '#9d4ba3ff';
 const TEXT = '#FFFFFF';
 const SUBTEXT = 'rgba(255,255,255,0.85)';
-const BTN_GREEN = '#3DC55B';
+const BTN_GREEN = '#d1a1e8ff';
 const BTN_TEXT = '#0B0F1A';
 
 const ASSETS = {
+  background: require('../assets/background.png'), 
   laugh: require('../assets/smile_laugh.png'),
   sad: require('../assets/smile_sad.png'),
   happy: require('../assets/smile_happy.png'),
@@ -73,7 +74,8 @@ export default function ChooseSmileScreen({ navigation }: Props) {
   if (!ready) return null;
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <ImageBackground source={ASSETS.background} style={styles.background} resizeMode="cover">
+      <View style={styles.overlay} />
       <StatusBar barStyle="light-content" />
       <View style={styles.wrap}>
         <View style={[styles.card, { width: CARD_W }]}>
@@ -107,13 +109,25 @@ export default function ChooseSmileScreen({ navigation }: Props) {
           </View>
         </View>
       </View>
-    </SafeAreaView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: BG },
-  wrap: { flex: 1, backgroundColor: BG, alignItems: 'center', justifyContent: 'center' },
+  background: { 
+    flex: 1, 
+    width: '100%', 
+    height: '100%',
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: BG_OVERLAY,
+  },
+  wrap: { 
+    flex: 1, 
+    alignItems: 'center', 
+    justifyContent: 'center', 
+  },
 
   card: {
     backgroundColor: CARD,

@@ -14,17 +14,19 @@ import {
   Platform,
   Animated,
   Easing,
+  ImageBackground, 
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
-const BG = '#22263A';
-const CARD = '#3A3D51';
+const BG_OVERLAY = 'rgba(34, 38, 58, 0.4)'; 
+const CARD = '#9d4ba3ff';
 const TEXT = '#FFFFFF';
 const SUBTEXT = 'rgba(255,255,255,0.85)';
-const BTN_GREEN = '#3DC55B';
+const BTN_GREEN = '#d1a1e8ff';
 const BTN_TEXT = '#0B0F1A';
 
 const ASSETS = {
+  background: require('../assets/background.png'), 
   duck: require('../assets/home_duck.png'),
 };
 
@@ -143,76 +145,96 @@ export default function NicknamesScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <ImageBackground source={ASSETS.background} style={styles.background} resizeMode="cover">
+      <View style={styles.overlay} />
       <StatusBar barStyle="light-content" />
-      <KeyboardAvoidingView style={styles.container} behavior={Platform.select({ ios: 'padding', android: undefined })}>
-        {!nickname ? (
-          <View style={styles.content}>
-            <Animated.View style={{ opacity: duckO, transform: [{ translateY: duckY }] }}>
-              <Image source={ASSETS.duck} style={styles.duck} resizeMode="contain" />
-            </Animated.View>
-            <Animated.Text style={[styles.subtitle, { opacity: subO, transform: [{ translateY: subY }] }]}>
-              Enter your friend's name and{'\n'}I'll find him a duck soul.
-            </Animated.Text>
+      <SafeAreaView style={styles.safeAreaShim}>
+        <KeyboardAvoidingView style={styles.container} behavior={Platform.select({ ios: 'padding', android: undefined })}>
+          {!nickname ? (
+            <View style={styles.content}>
+              <Animated.View style={{ opacity: duckO, transform: [{ translateY: duckY }] }}>
+                <Image source={ASSETS.duck} style={styles.duck} resizeMode="contain" />
+              </Animated.View>
+              <Animated.Text style={[styles.subtitle, { opacity: subO, transform: [{ translateY: subY }] }]}>
+                Enter your friend's name and{'\n'}I'll find him a dragon soul.
+              </Animated.Text>
 
-            <Animated.View style={{ width: '100%', opacity: inputO, transform: [{ translateY: inputY }] }}>
-              <TextInput
-                style={styles.input}
-                placeholder="Enter name"
-                placeholderTextColor="rgba(255,255,255,0.45)"
-                value={name}
-                onChangeText={setName}
-                autoCapitalize="words"
-                editable={!loading}
-                returnKeyType="done"
-                onSubmitEditing={onContinue}
-              />
-            </Animated.View>
+              <Animated.View style={{ width: '100%', opacity: inputO, transform: [{ translateY: inputY }] }}>
+                <TextInput
+                  style={styles.input}
+                  placeholder="Enter name"
+                  placeholderTextColor="rgba(255,255,255,0.45)"
+                  value={name}
+                  onChangeText={setName}
+                  autoCapitalize="words"
+                  editable={!loading}
+                  returnKeyType="done"
+                  onSubmitEditing={onContinue}
+                />
+              </Animated.View>
 
-            <Animated.View style={{ width: '100%', opacity: btnO, transform: [{ translateY: btnY }] }}>
-              <TouchableOpacity
-                style={[styles.button, !canContinue && styles.buttonDisabled]}
-                onPress={onContinue}
-                activeOpacity={0.9}
-                disabled={!canContinue || loading}
-              >
-                {loading ? <ActivityIndicator color={BTN_TEXT} /> : <Text style={styles.buttonText}>CONTINUE</Text>}
-              </TouchableOpacity>
-            </Animated.View>
-          </View>
-        ) : (
-          <View style={styles.content}>
-            <Animated.View style={{ alignSelf: 'stretch', opacity: nameO, transform: [{ translateY: nameY }] }}>
-              <View style={styles.nameField}>
-                <Text style={styles.nameFieldText} numberOfLines={1}>{name.trim()}</Text>
-              </View>
-              <Text style={styles.resultArrow}>↓</Text>
-            </Animated.View>
+              <Animated.View style={{ width: '100%', opacity: btnO, transform: [{ translateY: btnY }] }}>
+                <TouchableOpacity
+                  style={[styles.button, !canContinue && styles.buttonDisabled]}
+                  onPress={onContinue}
+                  activeOpacity={0.9}
+                  disabled={!canContinue || loading}
+                >
+                  {loading ? <ActivityIndicator color={BTN_TEXT} /> : <Text style={styles.buttonText}>CONTINUE</Text>}
+                </TouchableOpacity>
+              </Animated.View>
+            </View>
+          ) : (
+            <View style={styles.content}>
+              <Animated.View style={{ alignSelf: 'stretch', opacity: nameO, transform: [{ translateY: nameY }] }}>
+                <View style={styles.nameField}>
+                  <Text style={styles.nameFieldText} numberOfLines={1}>{name.trim()}</Text>
+                </View>
+                <Text style={styles.resultArrow}>↓</Text>
+              </Animated.View>
 
-            <Animated.Text style={[styles.resultTitle, { opacity: nickO, transform: [{ translateY: nickY }] }]} numberOfLines={2}>
-              {nickname}
-            </Animated.Text>
+              <Animated.Text style={[styles.resultTitle, { opacity: nickO, transform: [{ translateY: nickY }] }]} numberOfLines={2}>
+                {nickname}
+              </Animated.Text>
 
-            <Image source={ASSETS.duck} style={[styles.duck, { marginTop: 12 }]} resizeMode="contain" />
+              <Image source={ASSETS.duck} style={[styles.duck, { marginTop: 12 }]} resizeMode="contain" />
 
-            <Animated.View style={[styles.row, { opacity: actionsO, transform: [{ translateY: actionsY }] }]}>
-              <TouchableOpacity style={styles.tryBtn} onPress={onTryAgain} activeOpacity={0.9}>
-                <Text style={styles.tryBtnText}>Try again</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.shareBtn} onPress={onShare} activeOpacity={0.9}>
-                <Text style={styles.shareBtnText}>Share</Text>
-              </TouchableOpacity>
-            </Animated.View>
-          </View>
-        )}
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+              <Animated.View style={[styles.row, { opacity: actionsO, transform: [{ translateY: actionsY }] }]}>
+                <TouchableOpacity style={styles.tryBtn} onPress={onTryAgain} activeOpacity={0.9}>
+                  <Text style={styles.tryBtnText}>Try again</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.shareBtn} onPress={onShare} activeOpacity={0.9}>
+                  <Text style={styles.shareBtnText}>Share</Text>
+                </TouchableOpacity>
+              </Animated.View>
+            </View>
+          )}
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: BG },
-  container: { flex: 1, backgroundColor: BG, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
+  background: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: BG_OVERLAY,
+  },
+  safeAreaShim: { 
+    flex: 1, 
+  },
+  container: { 
+    flex: 1, 
+    
+    alignItems: 'center', 
+    justifyContent: 'center', 
+    paddingHorizontal: 20 
+  },
   content: { width: '100%', alignItems: 'center' },
   duck: { width: 180, height: 180, marginBottom: 16 },
   subtitle: { color: SUBTEXT, textAlign: 'center', lineHeight: 20, marginBottom: 18 },
